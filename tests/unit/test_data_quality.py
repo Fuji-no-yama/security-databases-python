@@ -150,7 +150,7 @@ def test_attack_text_output(version: str, domain: str) -> None:
 def test_text_keeps_placeholders_and_attack_examples() -> None:
     """書式タグ以外の "<...>" はプレースホルダーや攻撃例そのものなので、テキスト出力でも残す。"""
     attack = _attack("20.1", "enterprise")
-    atlas = _atlas("2026.10")
+    atlas = _atlas("2026.11")
 
     lsass = attack.get_technique_by_id("T1003.001").to_text()
     assert "`procdump -ma lsass.exe lsass_dump`" in lsass  # <code> → `...`

@@ -37,7 +37,8 @@ class AtlasTechnique(Renderable):
         uuid (str | None): v6形式で付与されるUUID
         references (list[AtlasReference] | None): 外部参照リスト
         platforms (list[str] | None): v6で追加されたプラットフォーム一覧
-            (例: ["Predictive AI", "Generative AI", "Agentic AI", "Enterprise"])
+            (例: ["Predictive AI", "Generative AI", "Agentic AI", "Cyber", "Hardware"])。
+            format-version 6.2.0で "Enterprise" は "Cyber" に改名され、"Hardware" が追加された
         maturity (str | None): v6の成熟度 (例: "Demonstrated", "Feasible")
         attack_reference (AtlasAttackReference | None): 対応するATT&CK Techniqueへの参照
 

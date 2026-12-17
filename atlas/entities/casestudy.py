@@ -22,6 +22,9 @@ if TYPE_CHECKING:
 
 DateGranularity = Literal["Year", "Month", "Day"]
 
+# "Research" は format-version 6.2.0 で追加
+CaseStudyType = Literal["Exercise", "Incident", "Research"]
+
 _DATE_LENGTH: dict[str, int] = {"Year": 4, "Month": 7, "Day": 10}
 
 
@@ -129,7 +132,7 @@ class AtlasCaseStudy(Renderable):
         target (str): 対象システム
         actor (str): 攻撃者(自由記述)。データに無い場合は空文字列。
             format-version 6.1.0以降は任意項目となり、帰属先は attributions で表される
-        casestudy_type (Literal["Exercise", "Incident"]): v6のcase-study type
+        casestudy_type (CaseStudyType): v6のcase-study type ("Research"は6.2.0以降)
         reference_title_list (list[str] | None): 参照タイトル一覧(下位互換用)
         reference_url_list (list[str] | None): 参照URL一覧(下位互換用)
         uuid (str | None): v6形式で付与されるUUID
@@ -158,7 +161,7 @@ class AtlasCaseStudy(Renderable):
         step_list: list[AtlasCaseStudyStep],
         target: str,
         actor: str,
-        casestudy_type: Literal["Exercise", "Incident"],
+        casestudy_type: CaseStudyType,
         *,
         reference_title_list: list[str] | None = None,
         reference_url_list: list[str] | None = None,
@@ -176,7 +179,7 @@ class AtlasCaseStudy(Renderable):
         self.procedure: list[AtlasCaseStudyStep] = step_list
         self.target: str = target
         self.actor: str = actor
-        self.type: Literal["Exercise", "Incident"] = casestudy_type
+        self.type: CaseStudyType = casestudy_type
         self.reference_title_list: list[str] | None = reference_title_list
         self.reference_url_list: list[str] | None = reference_url_list
         self.uuid: str | None = uuid

@@ -1,5 +1,5 @@
 from .attack_reference import AtlasAttackReference
-from .casestudy import AtlasCaseStudy, AtlasCaseStudyAttribution, AtlasCaseStudyStep, DateGranularity
+from .casestudy import AtlasCaseStudy, AtlasCaseStudyAttribution, AtlasCaseStudyStep, CaseStudyType, DateGranularity
 from .entity import AtlasAssociatedEntity, AtlasEntity, EntityType
 from .mitigation import AtlasMitigation
 from .reference import AtlasReference
@@ -22,6 +22,7 @@ __all__: list[str] = [
     "AtlasSoftware",
     "AtlasTactic",
     "AtlasTechnique",
+    "CaseStudyType",
     "DateGranularity",
     "EntityType",
     "RelationshipType",

@@ -15,7 +15,7 @@ from tests.fake_embedding import FakeEmbeddingFunction
 @pytest.fixture(scope="module")
 def keyword_atlas() -> Atlas:
     """Embedding未設定(キーワード検索のみ)のAtlas。"""
-    return build_without_embedding_api(lambda: Atlas(version="2026.10"))
+    return build_without_embedding_api(lambda: Atlas(version="2026.11"))
 
 
 def _patch_fake_embedding(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> FakeEmbeddingFunction:
@@ -71,6 +71,9 @@ def test_search_mitigations_case_studies_and_steps(keyword_atlas: Atlas) -> None
     incidents = keyword_atlas.search_relevant_case_studies("prompt injection", top_k=50, casestudy_type="Incident")
     assert incidents
     assert all(r.item.type == "Incident" for r in incidents)
+    research = keyword_atlas.search_relevant_case_studies("GPU", top_k=50, casestudy_type="Research")
+    assert research
+    assert all(r.item.type == "Research" for r in research)
 
     steps = keyword_atlas.search_relevant_case_study_steps("Qwen Hugging Face malicious commands", top_k=1)
     assert steps[0].item.id == "AML.CS0044.S05"
