@@ -25,7 +25,7 @@ def build_without_embedding_api(factory: Callable[[], T]) -> T:
 
 @pytest.fixture(scope="session")
 def atlas() -> Atlas:
-    return build_without_embedding_api(lambda: Atlas(version="2026.10"))
+    return build_without_embedding_api(lambda: Atlas(version="2026.11"))
 
 
 @pytest.fixture(scope="session")

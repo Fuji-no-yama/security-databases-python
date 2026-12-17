@@ -114,7 +114,7 @@ attack/releases/<version>/<domain>/chroma-stix/azure_openai-<deployment>-<hash>/
 ```python
 from atlas import Atlas
 
-atlas = Atlas(version="2026.10")
+atlas = Atlas(version="2026.11")
 # atlas = Atlas()                 # 最新リリース
 # atlas = Atlas(version="5.6.0") # 旧format-version
 
@@ -160,7 +160,7 @@ IDが存在しない場合、各取得メソッドは `ValueError` を送出し�
 format-version 6.1.0 (リリース2026.10) から、活動主体を表すエンティティ (`AML.E####`) と、ツール・マルウェアを表すソフトウェア (`AML.S####`) が追加されました。
 
 ```python
-atlas = Atlas(version="2026.10")
+atlas = Atlas(version="2026.11")
 
 case_study = atlas.get_case_study_by_id("AML.CS0044")
 for attribution in case_study.attributions:  # 帰属先と活動目的
@@ -209,7 +209,7 @@ for relationship in relationships:
 from atlas import Atlas
 
 atlas = Atlas(
-    version="2026.10",
+    version="2026.11",
     emb_model="text-embedding-3-small",
     embedding_provider="openai",  # または "azure_openai"
 )

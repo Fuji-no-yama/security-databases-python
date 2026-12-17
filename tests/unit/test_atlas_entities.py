@@ -41,7 +41,8 @@ def test_casestudy_attribution_and_reporting(atlas: Atlas) -> None:
 
 
 def test_uses_and_implements_relationships(atlas: Atlas) -> None:
-    assert [s.id for s in atlas.get_case_study_by_id("AML.CS0035").software_list] == ["AML.S0002"]
+    # 2026.11でApktool(AML.S0002)の使用元がCS0035からCS0013に修正された
+    assert [s.id for s in atlas.get_case_study_by_id("AML.CS0013").software_list] == ["AML.S0002", "AML.S0003"]
     assert [s.id for s in atlas.get_entity_by_id("AML.E0018").software_list] == ["AML.S0015"]
 
     software = atlas.get_software_by_id("AML.S0015")

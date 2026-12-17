@@ -12,7 +12,7 @@ def test_atlas_vector_search() -> None:
     if not atlas_settings.openai_api_key:
         pytest.skip("OPENAI_API_KEY is not configured")
 
-    atlas = Atlas(version="2026.10", emb_model="text-embedding-3-small")
+    atlas = Atlas(version="2026.11", emb_model="text-embedding-3-small")
     assert atlas.vector_search_enabled
     assert atlas.search_relevant_techniques("LLM and RAG", top_k=1)[0].score > 0
     assert atlas.search_relevant_mitigations("guardrails for generative AI", top_k=1)
@@ -32,7 +32,7 @@ def test_atlas_vector_search_ranking(query: str, kind: str, expected_id: str) ->
     if not atlas_settings.openai_api_key:
         pytest.skip("OPENAI_API_KEY is not configured")
 
-    atlas = Atlas(version="2026.10", emb_model="text-embedding-3-small")
+    atlas = Atlas(version="2026.11", emb_model="text-embedding-3-small")
     search = atlas.search_relevant_techniques if kind == "technique" else atlas.search_relevant_case_studies
     assert search(query, top_k=1)[0].item.id == expected_id
 
@@ -62,7 +62,7 @@ def test_atlas_vector_search_with_azure_openai() -> None:
     ):
         pytest.skip("Azure OpenAI is not configured")
 
-    atlas = Atlas(version="2026.10", embedding_provider="azure_openai")
+    atlas = Atlas(version="2026.11", embedding_provider="azure_openai")
     assert atlas.vector_search_enabled
     assert atlas.search_relevant_techniques("LLM and RAG", top_k=1)[0].score > 0
     assert atlas.search_relevant_mitigations("guardrails for generative AI", top_k=1)

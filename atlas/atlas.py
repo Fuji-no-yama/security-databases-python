@@ -34,6 +34,7 @@ from atlas.entities import (
     AtlasSoftware,
     AtlasTactic,
     AtlasTechnique,
+    CaseStudyType,
     RelationshipType,
 )
 from atlas.search import AtlasSearchResult
@@ -682,7 +683,7 @@ class Atlas:
         query: str,
         top_k: int,
         *,
-        casestudy_type: Literal["Exercise", "Incident"] | None = None,
+        casestudy_type: CaseStudyType | None = None,
     ) -> list[AtlasSearchResult[AtlasCaseStudy]]:
         """
         クエリに関連するケーススタディを検索する。
@@ -692,7 +693,7 @@ class Atlas:
         Args:
             query (str): 検索文言
             top_k (int): 上位取得件数
-            casestudy_type (str | None): "Exercise" または "Incident" で絞り込む
+            casestudy_type (CaseStudyType | None): "Exercise"・"Incident"・"Research" で絞り込む
 
         Returns:
             list[AtlasSearchResult[AtlasCaseStudy]]: スコア降順の検索結果
